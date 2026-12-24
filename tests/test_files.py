@@ -22,6 +22,17 @@ class Files(unittest.TestCase):
                 self.assertTrue((file.parent / target).is_file(), f"{file.name} imports the missing file {target}")
         self.assertGreater(seen, 20)
 
+    def test_loader_lists_every_file_it_should_fetch(self):
+        listed = re.search(r"const files = \[(.*?)\]", (EXPLAINER / "load.js").read_text(), re.S)[1]
+        needed, todo = set(), [EXPLAINER / "stage.js", EXPLAINER / "shapes.js"]
+        while todo:
+            file = todo.pop().resolve()
+            name = file.relative_to(EXPLAINER.resolve()).as_posix()
+            if name not in needed:
+                needed.add(name)
+                todo += [file.parent / (m[1] or m[2]) for m in IMPORT.finditer(COMMENT.sub("", file.read_text()))]
+        self.assertEqual(sorted(re.findall(r"'([^']+)'", listed)), sorted(needed))
+
     def test_no_outside_servers(self):
         for file in [*EXPLAINER.glob("*.*"), *(EXPLAINER / "models").iterdir(), *(EXPLAINER / "lib").iterdir()]:
             self.assertNotIn("http", file.read_text(), file.name)

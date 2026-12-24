@@ -1,6 +1,6 @@
 {
   "name": "web-3d-explainer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Adds a small interactive 3D model to a website that explains one idea: take a part out and see what happens to the rest.",
   "author": { "name": "Anna Katashvili", "url": "https://annakatashvili.com" },
   "homepage": "https://github.com/Annakatashvili/web-3d-explainer",

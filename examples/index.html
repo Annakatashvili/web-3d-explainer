@@ -21,15 +21,19 @@
 <script type="module">
   const assets = '../skills/web-3d-explainer/assets/'
   const main = document.querySelector('main')
-  for (const [name, says] of [
+  const models = [
     ['triangle', 'Each part depends on the others'],
     ['rings', 'One part links the other two'],
     ['layers', 'This rests on that'],
-  ]) {
+  ]
+  const load = import(`${assets}explainer/load.js`)
+  const snippets = await Promise.all(models.map(async ([name]) => (await fetch(`${assets}snippets/${name}.html`)).text()))
+  models.forEach(([, says], i) => {
     main.append(Object.assign(document.createElement('h2'), { textContent: says }))
-    main.insertAdjacentHTML('beforeend', await (await fetch(`${assets}snippets/${name}.html`)).text())
-  }
-  await import(`${assets}explainer/load.js`)
+    main.insertAdjacentHTML('beforeend', snippets[i])
+  })
+  const { scan } = await load
+  scan()
 </script>
 </body>
 </html>
