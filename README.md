@@ -2,7 +2,9 @@
 
 A Claude skill that adds a small interactive 3D model to a website to explain one idea. Visitors take a part out and see what happens to the rest.
 
-**See it live:** the Digital Trifecta section on [annakatashvili.com](https://annakatashvili.com/). Take one side out of the triangle and the other two fall.
+**[Try the live demo](https://annakatashvili.github.io/web-3d-explainer/)**: take apart all three models in your browser.
+
+**On a real site:** the Digital Trifecta section on [annakatashvili.com](https://annakatashvili.com/). Take one side out of the triangle and the other two fall.
 
 | Model | Says | When a part is taken out |
 |---|---|---|
