@@ -1,0 +1,38 @@
+<div
+  class="explainer"
+  data-explainer="triangle"
+  data-label="A triangle of three bars that hold each other up: product, people and process"
+  data-idle="Each side holds the others in place. Take one out and see what happens to the other two."
+  data-missing="Without {out}, {others} cannot stand."
+  data-take-out="Take it out"
+  data-put-back="Put it back"
+>
+  <div class="explainer__view">
+    <!-- Still drawing for visitors without JavaScript or 3D. Use the same colours as the parts. -->
+    <svg data-still viewBox="-120 -120 240 240" fill="none" stroke-width="24" aria-hidden="true">
+      <path stroke="#2f54eb" d="M-108 62H108"></path>
+      <path stroke="#17171b" d="M99 81L-12 -111"></path>
+      <path stroke="#5ee7ff" d="M12 -111L-99 81"></path>
+      <path stroke="#2f54eb" d="M-108 62H0"></path>
+    </svg>
+    <div class="explainer__mount" data-mount></div>
+  </div>
+  <div class="explainer__parts">
+    <article class="explainer__part" data-part="product" style="--part: #2f54eb">
+      <h3>Product</h3>
+      <p>What you make, and the problem it solves.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Product</span></button>
+    </article>
+    <article class="explainer__part" data-part="people" style="--part: #17171b">
+      <h3>People</h3>
+      <p>The skills and habits that decide whether it is used.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: People</span></button>
+    </article>
+    <article class="explainer__part" data-part="process" style="--part: #5ee7ff">
+      <h3>Process</h3>
+      <p>How the work gets done, every time.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Process</span></button>
+    </article>
+    <p class="explainer__status" data-status aria-live="polite"></p>
+  </div>
+</div>

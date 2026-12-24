@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web-3d-explainer examples</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../skills/web-3d-explainer/assets/explainer/explainer.css">
+<style>
+  body { font: 17px/1.6 Inter, system-ui, sans-serif; color: #0b0b0c; margin: 0 auto; max-width: 76rem; padding: 2rem 1.25rem; }
+  h1, h2, h3 { font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+  h2 { margin: 5rem 0 1rem; font-size: 2rem; }
+</style>
+</head>
+<body>
+<h1>web-3d-explainer</h1>
+<p>Three ready-made models. The words and colours are plain HTML.</p>
+<main></main>
+<script type="module">
+  const assets = '../skills/web-3d-explainer/assets/'
+  const main = document.querySelector('main')
+  for (const [name, says] of [
+    ['triangle', 'Each part depends on the others'],
+    ['rings', 'One part links the other two'],
+    ['layers', 'This rests on that'],
+  ]) {
+    main.append(Object.assign(document.createElement('h2'), { textContent: says }))
+    main.insertAdjacentHTML('beforeend', await (await fetch(`${assets}snippets/${name}.html`)).text())
+  }
+  await import(`${assets}explainer/load.js`)
+</script>
+</body>
+</html>

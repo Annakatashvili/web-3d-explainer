@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D library tests</title>
+<link rel="icon" href="data:,">
+<!-- Swaps in the development build of React, which reports more mistakes -->
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.3.1?dev",
+    "react-dom": "https://esm.sh/react-dom@19.3.1?dev&external=react",
+    "react-dom/client": "https://esm.sh/react-dom@19.3.1/client?dev&external=react,react-dom",
+    "../skills/web-3d-explainer/assets/explainer/vendor/react.js": "https://esm.sh/react@19.3.1?dev",
+    "htm": "https://esm.sh/htm@3.1.1",
+    "three": "../skills/web-3d-explainer/assets/explainer/vendor/three.module.min.js",
+    "react-three-lite": "../skills/web-3d-explainer/assets/explainer/lib/index.js"
+  }
+}
+</script>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 24px; }
+  .fail { color: #b3261e; white-space: pre-wrap; }
+  #stage > div { width: 200px; height: 200px; }
+</style>
+</head>
+<body>
+<h1>3D library tests</h1><p id="summary">Running…</p><ul id="results"></ul><div id="stage"></div>
+<script type="module" src="./library.js"></script>
+</body>
+</html>

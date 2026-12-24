@@ -1,0 +1,43 @@
+<div
+  class="explainer"
+  data-explainer="layers"
+  data-label="Four stacked layers, from data at the bottom to decisions at the top"
+  data-idle="Every layer rests on the ones below it. Take one out and see what happens above it."
+  data-missing="Without {out}, everything above it drops."
+  data-take-out="Take it out"
+  data-put-back="Put it back"
+>
+  <div class="explainer__view">
+    <!-- Still drawing for visitors without JavaScript or 3D. Use the same colours as the parts. -->
+    <svg data-still viewBox="-120 -100 240 200" aria-hidden="true">
+      <rect x="-70" y="-88" width="140" height="40" rx="8" fill="#2f54eb"></rect>
+      <rect x="-82" y="-44" width="164" height="40" rx="8" fill="#17171b"></rect>
+      <rect x="-94" y="0" width="188" height="40" rx="8" fill="#5ee7ff"></rect>
+      <rect x="-106" y="44" width="212" height="40" rx="8" fill="#b9c3d6"></rect>
+    </svg>
+    <div class="explainer__mount" data-mount></div>
+  </div>
+  <div class="explainer__parts">
+    <article class="explainer__part" data-part="decisions" style="--part: #2f54eb" data-missing="The layers below still stand, but nothing is decided.">
+      <h3>Decisions</h3>
+      <p>What changes because of the numbers.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Decisions</span></button>
+    </article>
+    <article class="explainer__part" data-part="reports" style="--part: #17171b">
+      <h3>Reports</h3>
+      <p>What people look at each week.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Reports</span></button>
+    </article>
+    <article class="explainer__part" data-part="definitions" style="--part: #5ee7ff">
+      <h3>Definitions</h3>
+      <p>What every number means.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Definitions</span></button>
+    </article>
+    <article class="explainer__part" data-part="data" style="--part: #b9c3d6">
+      <h3>Data</h3>
+      <p>What is measured in the first place.</p>
+      <button type="button" aria-pressed="false" hidden>Take it out<span class="explainer__sr">: Data</span></button>
+    </article>
+    <p class="explainer__status" data-status aria-live="polite"></p>
+  </div>
+</div>

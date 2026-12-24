@@ -1,0 +1,11 @@
+{
+  "name": "annakatashvili",
+  "owner": { "name": "Anna Katashvili" },
+  "plugins": [
+    {
+      "name": "web-3d-explainer",
+      "source": "./",
+      "description": "Adds a small interactive 3D model to a website that explains one idea."
+    }
+  ]
+}
